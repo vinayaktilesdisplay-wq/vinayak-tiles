@@ -1,0 +1,11 @@
+node_modules/
+database/db.json
+.env
+*.log
+.DS_Store
+public/images/*
+!public/images/.gitkeep
+
+# Railway / production
+.env.local
+.env.production

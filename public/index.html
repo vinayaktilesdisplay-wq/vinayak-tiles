@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Vinayak Tiles Display — MS Tile Display Stands | Pipli, Gujarat</title>
+<meta name="description" content="Premium MS mild steel tile display stands manufacturer in Pipli, Gujarat. Booklet stands, slider displays, rotating stands, portable kiosks & more.">
+<link rel="icon" href="images/vinayak-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;500;600;700;800;900&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   CSS CUSTOM PROPERTIES
+   ============================================================ */
+:root {
+  --bg-deep:      #0C0A09;
+  --bg-section:   #1A1714;
+  --bg-card:      #231F1B;
+  --bg-card-hover:#2E2924;
+  --cream:        #F5F0EB;
+  --cream-dim:    #A8A29E;
+  --cream-muted:  #78716C;
+  --gold:         #C8A97E;
+  --gold-dim:     #9C8564;
+  --gold-bright:  #D4B896;
+  --white:        #FAFAF9;
+  --border:       #3D3530;
+  --border-light: #4A403A;
+
+  --ff-heading: 'Big Shoulders Display', sans-serif;
+  --ff-body:    'IBM Plex Sans', sans-serif;
+  --ff-mono:    'IBM Plex Mono', monospace;
+
+  --ease-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{font-family:var(--ff-body);background:var(--bg-deep);color:var(--cream);line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+ul,ol{list-style:none}
+::selection{background:var(--gold);color:var(--bg-deep)}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important}
+  .reveal{opacity:1!important;transform:none!important}
+}
+
+/* ============================================================
+   PRELOADER — Full screen video
+   ============================================================ */
+.preloader{position:fixed;inset:0;z-index:9999;background:var(--bg-deep);display:flex;align-items:center;justify-content:center;transition:opacity 1s var(--ease-smooth),visibility 1s;overflow:hidden}
+.preloader.done{opacity:0;visibility:hidden;pointer-events:none}
+
+.preloader-logo{
+  width:100%;
+  height:100%;
+  max-width:100%;
+  max-height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.preloader-logo video{
+  width:100%;
+  height:100%;
+  max-width:100%;
+  max-height:100%;
+  object-fit:cover;
+}
+
+/* ============================================================
+   HEADER / NAV
+   ============================================================ */
+.header{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.25rem 2.5rem;display:flex;align-items:center;justify-content:space-between;transition:background 0.4s,box-shadow 0.4s,padding 0.4s}
+.header.scrolled{background:rgba(12,10,9,0.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 1px 0 var(--border);padding:0.8rem 2.5rem}
+.header-logo{display:flex;align-items:center;gap:0.6rem}
+.header-logo img{height:32px;width:auto;filter:brightness(0) invert(1)}
+.header-logo span{font-family:var(--ff-heading);font-size:1rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--cream)}
+.header-nav{display:flex;align-items:center;gap:2.5rem}
+.header-nav a{font-family:var(--ff-mono);font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--cream-dim);transition:color 0.3s;position:relative}
+.header-nav a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--gold);transition:width 0.3s var(--ease-smooth)}
+.header-nav a:hover{color:var(--cream)}
+.header-nav a:hover::after{width:100%}
+.header-cta{font-family:var(--ff-mono);font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;padding:0.6rem 1.4rem;border:1px solid var(--gold-dim);color:var(--gold);transition:all 0.3s}
+.header-cta:hover{background:var(--gold);color:var(--bg-deep)}
+/* Burger */
+.burger{display:none;flex-direction:column;gap:5px;width:28px;cursor:pointer}
+.burger span{display:block;height:1.5px;background:var(--cream);transition:all 0.3s;transform-origin:center}
+.burger.active span:nth-child(1){transform:rotate(45deg) translate(4px,5px)}
+.burger.active span:nth-child(2){opacity:0}
+.burger.active span:nth-child(3){transform:rotate(-45deg) translate(4px,-5px)}
+/* Mobile menu */
+.mobile-menu{display:none;position:fixed;inset:0;z-index:99;background:var(--bg-deep);flex-direction:column;align-items:center;justify-content:center;gap:2rem;opacity:0;transition:opacity 0.4s}
+.mobile-menu.open{display:flex;opacity:1}
+.mobile-menu a{font-family:var(--ff-heading);font-size:2rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--cream);transition:color 0.3s}
+.mobile-menu a:hover{color:var(--gold)}
+
+@media(max-width:860px){
+  .header-nav,.header-cta{display:none}
+  .burger{display:flex}
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:8rem 2.5rem 4rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-30%;right:-20%;width:70vw;height:70vw;border-radius:50%;background:radial-gradient(circle,rgba(200,169,126,0.06) 0%,transparent 70%);pointer-events:none}
+.hero-tag{font-family:var(--ff-mono);font-size:0.72rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;display:flex;align-items:center;gap:0.8rem;opacity:0;transform:translateY(20px);animation:heroReveal 0.8s var(--ease-out) 3.2s forwards}
+.hero-tag::before{content:'';width:30px;height:1px;background:var(--gold-dim)}
+.hero-title{font-family:var(--ff-heading);font-size:clamp(3rem,8vw,7.5rem);font-weight:800;line-height:0.95;text-transform:uppercase;color:var(--white);max-width:1000px;opacity:0;transform:translateY(30px);animation:heroReveal 1s var(--ease-out) 3.4s forwards}
+.hero-title em{font-style:normal;color:var(--gold);display:inline-block}
+.hero-sub{font-family:var(--ff-body);font-size:clamp(0.95rem,1.5vw,1.15rem);font-weight:300;color:var(--cream-dim);max-width:500px;margin-top:2rem;line-height:1.7;opacity:0;transform:translateY(20px);animation:heroReveal 0.8s var(--ease-out) 3.6s forwards}
+.hero-actions{display:flex;gap:1rem;margin-top:2.5rem;flex-wrap:wrap;opacity:0;transform:translateY(20px);animation:heroReveal 0.8s var(--ease-out) 3.8s forwards}
+@keyframes heroReveal{to{opacity:1;transform:translateY(0)}}
+.btn-primary{font-family:var(--ff-mono);font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;padding:1rem 2.2rem;background:var(--gold);color:var(--bg-deep);font-weight:500;transition:all 0.35s var(--ease-smooth);display:inline-block}
+.btn-primary:hover{background:var(--gold-bright);transform:translateY(-2px);box-shadow:0 8px 30px rgba(200,169,126,0.25)}
+.btn-outline{font-family:var(--ff-mono);font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;padding:1rem 2.2rem;border:1px solid var(--border-light);color:var(--cream);transition:all 0.35s var(--ease-smooth);display:inline-block}
+.btn-outline:hover{border-color:var(--gold-dim);color:var(--gold);transform:translateY(-2px)}
+.hero-stats{display:flex;gap:3rem;margin-top:4rem;padding-top:2rem;border-top:1px solid var(--border);flex-wrap:wrap;opacity:0;transform:translateY(20px);animation:heroReveal 0.8s var(--ease-out) 4s forwards}
+.hero-stat-num{font-family:var(--ff-heading);font-size:2.5rem;font-weight:800;color:var(--gold);line-height:1}
+.hero-stat-label{font-family:var(--ff-mono);font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--cream-muted);margin-top:0.3rem}
+.hero-scroll{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:0.5rem;opacity:0;animation:heroReveal 0.6s var(--ease-out) 4.2s forwards}
+.hero-scroll span{font-family:var(--ff-mono);font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--cream-muted)}
+.hero-scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,var(--gold-dim),transparent);animation:scrollPulse 2s ease-in-out infinite}
+@keyframes scrollPulse{0%,100%{opacity:0.3;transform:scaleY(0.6)}50%{opacity:1;transform:scaleY(1)}}
+
+/* ============================================================
+   MARQUEE TAPE — Infinite auto-scroll
+   ============================================================ */
+.marquee{border-top:1px solid var(--border);border-bottom:1px solid var(--border);overflow:hidden;white-space:nowrap;background:var(--bg-section);padding:1rem 0}
+.marquee-track{display:inline-flex;animation:marqueeScroll 60s linear infinite;will-change:transform}
+.marquee-track:hover{animation-play-state:paused}
+.marquee-item{display:inline-flex;align-items:center;gap:1.5rem;padding:0 2rem;font-family:var(--ff-mono);font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--cream-muted)}
+.marquee-item::after{content:'\2726';color:var(--gold-dim);font-size:0.5rem}
+@keyframes marqueeScroll{to{transform:translateX(-50%)}}
+
+
+/* ============================================================
+   SECTION SHARED
+   ============================================================ */
+.section{padding:6rem 2.5rem;position:relative}
+.section-dark{background:var(--bg-section)}
+.section-tag{font-family:var(--ff-mono);font-size:0.68rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:0.8rem;margin-bottom:1rem}
+.section-tag::before{content:'';width:24px;height:1px;background:var(--gold-dim)}
+.section-title{font-family:var(--ff-heading);font-size:clamp(2rem,5vw,3.5rem);font-weight:700;text-transform:uppercase;color:var(--white);line-height:1}
+.section-desc{font-size:1rem;font-weight:300;color:var(--cream-dim);max-width:560px;margin-top:1rem;line-height:1.7}
+.container{max-width:1280px;margin:0 auto}
+
+/* Reveal animation */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 0.8s var(--ease-smooth),transform 0.8s var(--ease-smooth)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:0.1s}
+.reveal-delay-2{transition-delay:0.2s}
+.reveal-delay-3{transition-delay:0.3s}
+.reveal-delay-4{transition-delay:0.4s}
+
+/* ============================================================
+   ABOUT
+   ============================================================ */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-top:3rem;align-items:start}
+.about-text p{color:var(--cream-dim);margin-bottom:1.2rem;line-height:1.8;font-weight:300}
+.about-text strong{color:var(--cream);font-weight:500}
+.spec-sheet{background:var(--bg-card);border:1px solid var(--border);padding:2rem}
+.spec-row{display:flex;justify-content:space-between;padding:0.9rem 0;border-bottom:1px solid var(--border)}
+.spec-row:last-child{border-bottom:none}
+.spec-label{font-family:var(--ff-mono);font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--cream-muted)}
+.spec-value{font-size:0.9rem;color:var(--cream);text-align:right;font-weight:400}
+@media(max-width:768px){.about-grid{grid-template-columns:1fr;gap:2rem}}
+
+/* ============================================================
+   PRODUCTS
+   ============================================================ */
+.products-header{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1.5rem;margin-bottom:2.5rem}
+.filter-bar{display:flex;gap:0.5rem;flex-wrap:wrap}
+.filter-btn{font-family:var(--ff-mono);font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;padding:0.5rem 1rem;border:1px solid var(--border);color:var(--cream-muted);transition:all 0.3s;cursor:pointer;background:none}
+.filter-btn:hover,.filter-btn.active{border-color:var(--gold-dim);color:var(--gold);background:rgba(200,169,126,0.08)}
+.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem}
+.product-card{background:var(--bg-card);border:1px solid var(--border);overflow:hidden;transition:all 0.4s var(--ease-smooth);cursor:pointer;position:relative}
+.product-card:hover{border-color:var(--border-light);transform:translateY(-4px);box-shadow:0 20px 60px rgba(0,0,0,0.4)}
+.product-card-img{position:relative;aspect-ratio:4/3;overflow:hidden;background:#1a1714}
+.product-card-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.6s var(--ease-smooth)}
+.product-card:hover .product-card-img img{transform:scale(1.05)}
+.product-card-badge{position:absolute;top:0.8rem;left:0.8rem;font-family:var(--ff-mono);font-size:0.58rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.3rem 0.6rem;background:rgba(12,10,9,0.85);color:var(--gold);backdrop-filter:blur(8px)}
+.product-card-zoom{position:absolute;top:0.8rem;right:0.8rem;width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:rgba(12,10,9,0.7);border:1px solid var(--border);opacity:0;transform:scale(0.8);transition:all 0.3s;backdrop-filter:blur(8px)}
+.product-card:hover .product-card-zoom{opacity:1;transform:scale(1)}
+.product-card-zoom svg{width:14px;height:14px;stroke:var(--cream);fill:none;stroke-width:1.5}
+.product-card-body{padding:1.2rem}
+.product-card-name{font-family:var(--ff-heading);font-size:1rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:var(--cream);line-height:1.3}
+.product-card-meta{font-family:var(--ff-mono);font-size:0.62rem;letter-spacing:0.08em;color:var(--cream-muted);margin-top:0.4rem}
+.product-card-footer{padding:0 1.2rem 1.2rem;display:flex;justify-content:space-between;align-items:center}
+.product-card-price{font-family:var(--ff-mono);font-size:0.62rem;letter-spacing:0.08em;color:var(--cream-muted)}
+.product-card-enquire{font-family:var(--ff-mono);font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.45rem 0.8rem;border:1px solid var(--border);color:var(--gold);transition:all 0.3s;display:inline-block}
+.product-card-enquire:hover{background:var(--gold);color:var(--bg-deep);border-color:var(--gold)}
+
+/* Hidden product during filter */
+.product-card.hidden{display:none}
+
+/* Loading state */
+.product-grid.loading::after{
+  content:'';
+  display:block;
+  width:40px;height:40px;
+  margin:2rem auto;
+  border:3px solid var(--border);
+  border-top-color:var(--gold);
+  border-radius:50%;
+  animation:spin 0.8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Product counter */
+.product-count{font-family:var(--ff-mono);font-size:0.68rem;letter-spacing:0.1em;color:var(--cream-muted);text-align:center;margin-top:2rem}
+
+/* ============================================================
+   WHY US
+   ============================================================ */
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:3rem}
+.why-card{padding:2rem;border:1px solid var(--border);background:var(--bg-card);transition:border-color 0.3s}
+.why-card:hover{border-color:var(--gold-dim)}
+.why-card-icon{font-size:2rem;margin-bottom:1rem;line-height:1}
+.why-card-title{font-family:var(--ff-heading);font-size:1.2rem;font-weight:700;text-transform:uppercase;color:var(--white);margin-bottom:0.6rem}
+.why-card-text{font-size:0.9rem;color:var(--cream-dim);line-height:1.7;font-weight:300}
+@media(max-width:768px){.why-grid{grid-template-columns:1fr}}
+
+/* ============================================================
+   CONTACT
+   ============================================================ */
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:4rem;margin-top:3rem}
+.contact-cards{display:flex;flex-direction:column;gap:1.2rem}
+.contact-card{padding:1.5rem;border:1px solid var(--border);background:var(--bg-card);display:flex;gap:1rem;align-items:flex-start;transition:border-color 0.3s}
+.contact-card:hover{border-color:var(--gold-dim)}
+.contact-card-icon{width:40px;height:40px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--gold)}
+.contact-card-icon svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.5}
+.contact-card-label{font-family:var(--ff-mono);font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--cream-muted);margin-bottom:0.3rem}
+.contact-card-value{font-size:0.9rem;color:var(--cream);line-height:1.5}
+.contact-card-value a{transition:color 0.3s}
+.contact-card-value a:hover{color:var(--gold)}
+/* Contact form */
+.contact-form{background:var(--bg-card);border:1px solid var(--border);padding:2rem}
+.form-row{margin-bottom:1.2rem}
+.form-label{font-family:var(--ff-mono);font-size:0.62rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--cream-muted);margin-bottom:0.4rem;display:block}
+.form-input,.form-textarea{width:100%;padding:0.8rem 1rem;background:var(--bg-deep);border:1px solid var(--border);color:var(--cream);font-family:var(--ff-body);font-size:0.9rem;transition:border-color 0.3s;outline:none}
+.form-input:focus,.form-textarea:focus{border-color:var(--gold-dim)}
+.form-textarea{resize:vertical;min-height:100px}
+.form-row-double{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-submit{width:100%;padding:1rem;font-family:var(--ff-mono);font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;background:var(--gold);color:var(--bg-deep);font-weight:500;border:none;cursor:pointer;transition:all 0.3s}
+.form-submit:hover{background:var(--gold-bright);transform:translateY(-1px);box-shadow:0 8px 30px rgba(200,169,126,0.25)}
+@media(max-width:768px){
+  .contact-grid{grid-template-columns:1fr;gap:2rem}
+  .form-row-double{grid-template-columns:1fr}
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer{border-top:1px solid var(--border);padding:3rem 2.5rem;background:var(--bg-deep)}
+.footer-inner{max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.5rem}
+.footer-brand{font-family:var(--ff-heading);font-size:0.85rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--cream)}
+.footer-links{display:flex;gap:2rem}
+.footer-links a{font-family:var(--ff-mono);font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--cream-muted);transition:color 0.3s}
+.footer-links a:hover{color:var(--gold)}
+.footer-copy{font-size:0.75rem;color:var(--cream-muted);text-align:center;margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border);max-width:1280px;margin-left:auto;margin-right:auto}
+@media(max-width:600px){
+  .footer-inner{flex-direction:column;align-items:flex-start}
+  .footer-links{flex-wrap:wrap;gap:1rem}
+}
+
+/* ============================================================
+   LIGHTBOX
+   ============================================================ */
+.lightbox{position:fixed;inset:0;z-index:200;background:rgba(12,10,9,0.95);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:all 0.4s var(--ease-smooth);cursor:pointer;backdrop-filter:blur(10px)}
+.lightbox.open{opacity:1;visibility:visible}
+.lightbox img{max-width:85vw;max-height:85vh;object-fit:contain;border:1px solid var(--border);transform:scale(0.9);transition:transform 0.4s var(--ease-out)}
+.lightbox.open img{transform:scale(1)}
+.lightbox-close{position:absolute;top:1.5rem;right:1.5rem;width:40px;height:40px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color 0.3s;color:var(--cream);background:none}
+.lightbox-close:hover{border-color:var(--gold-dim);color:var(--gold)}
+.lightbox-info{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);text-align:center;background:rgba(12,10,9,0.8);padding:0.8rem 1.5rem;border:1px solid var(--border);backdrop-filter:blur(8px)}
+.lightbox-name{font-family:var(--ff-heading);font-size:1rem;font-weight:600;text-transform:uppercase;letter-spacing:0.05em}
+.lightbox-cat{font-family:var(--ff-mono);font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);margin-top:0.2rem}
+
+/* ============================================================
+   FLOATING WHATSAPP
+   ============================================================ */
+.wa-float{position:fixed;bottom:1.5rem;right:1.5rem;z-index:50;width:56px;height:56px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,0.35);transition:transform 0.3s var(--ease-bounce);animation:waPulse 2s ease-in-out infinite}
+.wa-float:hover{transform:scale(1.1)}
+.wa-float svg{width:28px;height:28px;fill:#fff}
+@keyframes waPulse{0%,100%{box-shadow:0 4px 20px rgba(37,211,102,0.35)}50%{box-shadow:0 4px 30px rgba(37,211,102,0.55)}}
+
+/* ============================================================
+   BACK TO TOP
+   ============================================================ */
+.btt{position:fixed;bottom:1.5rem;left:1.5rem;z-index:50;width:40px;height:40px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:all 0.3s;cursor:pointer;background:rgba(12,10,9,0.8);backdrop-filter:blur(8px)}
+.btt.show{opacity:1;visibility:visible}
+.btt:hover{border-color:var(--gold-dim)}
+.btt svg{width:16px;height:16px;stroke:var(--cream);fill:none;stroke-width:1.5}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media(max-width:860px){
+  .section{padding:4rem 1.5rem}
+  .hero{padding:6rem 1.5rem 3rem}
+  .hero-stats{gap:2rem}
+  .header{padding:1rem 1.5rem}
+  .header.scrolled{padding:0.7rem 1.5rem}
+}
+@media(max-width:480px){
+  .hero-title{font-size:2.5rem}
+  .hero-stats{flex-direction:column;gap:1rem}
+  .product-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     PRELOADER
+     ============================================================ -->
+<div class="preloader" id="preloader">
+  <div class="preloader-logo" aria-hidden="true">
+    <video id="preloaderVideo" src="images/Preloader%20-%20logo.mp4" autoplay muted playsinline></video>
+  </div>
+</div>
+
+<!-- ============================================================
+     HEADER
+     ============================================================ -->
+<header class="header" id="header">
+  <a href="#" class="header-logo">
+    <img src="images/vinayak-logo.png" alt="Vinayak Tiles Display">
+  </a>
+  <nav class="header-nav">
+    <a href="#about">About</a>
+    <a href="#products">Products</a>
+    <a href="#why">Why Us</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a href="#contact" class="header-cta">Get a Quote</a>
+  <div class="burger" id="burger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </div>
+</header>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" class="mobile-link">About</a>
+  <a href="#products" class="mobile-link">Products</a>
+  <a href="#why" class="mobile-link">Why Us</a>
+  <a href="#contact" class="mobile-link">Contact</a>
+  <a href="#contact" class="mobile-link" style="color:var(--gold)">Get a Quote</a>
+</div>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section class="hero" id="hero">
+  <div class="hero-tag">MS Tile Display Stands — Made in Gujarat</div>
+  <h1 class="hero-title">Engineered to <em>display</em> every tile you sell.</h1>
+  <p class="hero-sub">Premium mild steel display stands built for tile showrooms. Durable, modular, and designed to make your products stand out.</p>
+  <div class="hero-actions">
+    <a href="#products" class="btn-primary">View Products</a>
+    <a href="#contact" class="btn-outline">Request a Quote</a>
+  </div>
+  <div class="hero-stats">
+    <div>
+      <div class="hero-stat-num" data-count="27">0</div>
+      <div class="hero-stat-label">Stand Variants</div>
+    </div>
+    <div>
+      <div class="hero-stat-num" data-count="6">0</div>
+      <div class="hero-stat-label">Product Families</div>
+    </div>
+    <div>
+      <div class="hero-stat-num">MS</div>
+      <div class="hero-stat-label">Powder Coated Steel</div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="hero-scroll-line"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     MARQUEE
+     ============================================================ -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span class="marquee-item">Booklet Stands</span>
+    <span class="marquee-item">Slider Displays</span>
+    <span class="marquee-item">Rotating Stands</span>
+    <span class="marquee-item">Portable Kiosks</span>
+    <span class="marquee-item">Italian Portables</span>
+    <span class="marquee-item">Display Clamps</span>
+    <span class="marquee-item">Metal Grids</span>
+    <span class="marquee-item">Step Risers</span>
+    <span class="marquee-item">Velcro Rolls</span>
+    <span class="marquee-item">Custom Orders Welcome</span>
+    <span class="marquee-item">Pipli, Gujarat</span>
+    <span class="marquee-item">Booklet Stands</span>
+    <span class="marquee-item">Slider Displays</span>
+    <span class="marquee-item">Rotating Stands</span>
+    <span class="marquee-item">Portable Kiosks</span>
+    <span class="marquee-item">Italian Portables</span>
+    <span class="marquee-item">Display Clamps</span>
+    <span class="marquee-item">Metal Grids</span>
+    <span class="marquee-item">Step Risers</span>
+    <span class="marquee-item">Velcro Rolls</span>
+    <span class="marquee-item">Custom Orders Welcome</span>
+    <span class="marquee-item">Pipli, Gujarat</span>
+  </div>
+</div>
+
+<!-- ============================================================
+     ABOUT
+     ============================================================ -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="section-tag reveal">About Us</div>
+    <div class="about-grid">
+      <div class="about-text reveal reveal-delay-1">
+        <h2 class="section-title" style="margin-bottom:1.5rem">Built for the<br>tile industry.</h2>
+        <p><strong>Vinayak Tiles Display</strong> is a manufacturer of premium MS (mild steel) tile display stands based in Pipli, Gujarat — the heart of India's ceramic and tile cluster. We design and fabricate display solutions that help tile showrooms present their products beautifully.</p>
+        <p>Our stands are <strong>powder coated for durability</strong>, engineered for easy assembly, and available in a wide range of configurations — from compact booklet stands to full-size rotating displays and portable Italian-style kiosks.</p>
+        <p>Whether you run a single showroom or a chain of tile outlets, we build stands that hold your tiles at the perfect angle, under the best light, every time.</p>
+      </div>
+      <div class="spec-sheet reveal reveal-delay-2">
+        <div class="spec-row">
+          <span class="spec-label">Material</span>
+          <span class="spec-value">MS Mild Steel, Powder Coated</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">Product Range</span>
+          <span class="spec-value">27+ Stand Variants</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">Categories</span>
+          <span class="spec-value">Booklet, Slider, Rotate, Portable, Accessory</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">Order Type</span>
+          <span class="spec-value">Made to Order / Bulk</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">Location</span>
+          <span class="spec-value">Pipli, Gujarat 363642</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">Enquiries</span>
+          <span class="spec-value"><a href="tel:+919825430714" style="color:var(--gold);transition:color 0.3s">+91 98254 30714</a></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PRODUCTS
+     ============================================================ -->
+<section class="section section-dark" id="products">
+  <div class="container">
+    <div class="products-header">
+      <div>
+        <div class="section-tag reveal">Our Products</div>
+        <h2 class="section-title reveal reveal-delay-1">Complete range.</h2>
+      </div>
+      <div class="filter-bar reveal reveal-delay-2" id="filterBar">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="booklet">Booklet</button>
+        <button class="filter-btn" data-filter="slider">Slider</button>
+        <button class="filter-btn" data-filter="rotating">Rotating</button>
+        <button class="filter-btn" data-filter="portable">Portable</button>
+        <button class="filter-btn" data-filter="accessory">Accessory</button>
+      </div>
+    </div>
+
+    <div class="product-grid" id="productGrid">
+      <!-- Products rendered by JavaScript from API -->
+    </div>
+
+    <div class="product-count" id="productCount">Showing 0 of 0 products</div>
+  </div>
+</section>
+
+<!-- ============================================================
+     WHY US
+     ============================================================ -->
+<section class="section" id="why">
+  <div class="container">
+    <div class="section-tag reveal">Why Vinayak</div>
+    <h2 class="section-title reveal reveal-delay-1">Made for tile<br>showrooms.</h2>
+    <div class="why-grid">
+      <div class="why-card reveal reveal-delay-1">
+        <div class="why-card-icon">&#127981;</div>
+        <div class="why-card-title">In-House Fabrication</div>
+        <div class="why-card-text">Every stand is manufactured in our own facility in Pipli, Gujarat — giving us full control over quality, finish, and delivery timelines.</div>
+      </div>
+      <div class="why-card reveal reveal-delay-2">
+        <div class="why-card-icon">&#128297;</div>
+        <div class="why-card-title">Built to Last</div>
+        <div class="why-card-text">We use premium mild steel with powder coating — stands that withstand daily showroom use, heavy tile weights, and years of display.</div>
+      </div>
+      <div class="why-card reveal reveal-delay-3">
+        <div class="why-card-icon">&#128208;</div>
+        <div class="why-card-title">Made to Order</div>
+        <div class="why-card-text">Need a specific size, finish, or configuration? We build custom stands to match your showroom layout and tile display requirements.</div>
+      </div>
+      <div class="why-card reveal reveal-delay-1">
+        <div class="why-card-icon">&#128205;</div>
+        <div class="why-card-title">Local to the Cluster</div>
+        <div class="why-card-text">Based in Pipli, Morbi — at the heart of Gujarat's ceramic cluster. Showrooms and tile brands nearby can visit our facility directly or arrange pickup.</div>
+      </div>
+      <div class="why-card reveal reveal-delay-2">
+        <div class="why-card-icon">&#128176;</div>
+        <div class="why-card-title">Factory Direct Pricing</div>
+        <div class="why-card-text">No middlemen, no markup. Buy directly from the manufacturer and get the best price on every display stand you order.</div>
+      </div>
+      <div class="why-card reveal reveal-delay-3">
+        <div class="why-card-icon">&#129309;</div>
+        <div class="why-card-title">Trusted Partner</div>
+        <div class="why-card-text">We work with tile showrooms, ceramic brands, and interior designers who trust us for consistent quality and reliable service.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CONTACT
+     ============================================================ -->
+<section class="section section-dark" id="contact">
+  <div class="container">
+    <div class="section-tag reveal">Get in Touch</div>
+    <h2 class="section-title reveal reveal-delay-1">Let's discuss<br>your requirements.</h2>
+    <div class="contact-grid">
+      <div class="contact-cards reveal reveal-delay-2">
+        <div class="contact-card">
+          <div class="contact-card-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          </div>
+          <div>
+            <div class="contact-card-label">Call Us</div>
+            <div class="contact-card-value"><a href="tel:+919825430714">+91 98254 30714</a></div>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+          </div>
+          <div>
+            <div class="contact-card-label">WhatsApp</div>
+            <div class="contact-card-value"><a href="https://wa.me/919825430714" target="_blank">Chat on WhatsApp</a></div>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <div class="contact-card-label">Visit Us</div>
+            <div class="contact-card-value">Maruti Complex, Maruti Park, Shop No 23 & 24, Ground Floor, Sr. No 145P, Plot No 5, Jetpar Rd, Pipli, Gujarat 363642</div>
+          </div>
+        </div>
+      </div>
+
+      <form class="contact-form reveal reveal-delay-3" id="contactForm">
+        <div class="form-row form-row-double">
+          <div>
+            <label class="form-label" for="cName">Your Name</label>
+            <input class="form-input" type="text" id="cName" placeholder="Your Name" required>
+          </div>
+          <div>
+            <label class="form-label" for="cPhone">Phone Number</label>
+            <input class="form-input" type="tel" id="cPhone" placeholder="+91 " required>
+          </div>
+        </div>
+        <div class="form-row">
+          <label class="form-label" for="cProduct">Product Interested In</label>
+          <input class="form-input" type="text" id="cProduct" placeholder="e.g. Push & Pull Rotate Display">
+        </div>
+        <div class="form-row">
+          <label class="form-label" for="cMessage">Your Message</label>
+          <textarea class="form-textarea" id="cMessage" placeholder="Tell us about your requirements — quantity, size, finish, delivery location..." rows="4"></textarea>
+        </div>
+        <button type="submit" class="form-submit">Send Enquiry via WhatsApp</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">Vinayak Tiles Display</div>
+    <div class="footer-links">
+      <a href="#about">About</a>
+      <a href="#products">Products</a>
+      <a href="#why">Why Us</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+  <div class="footer-copy">&copy; 2024 Vinayak Tiles Display. All rights reserved. | Pipli, Gujarat 363642</div>
+</footer>
+
+<!-- ============================================================
+     FLOATING WHATSAPP
+     ============================================================ -->
+<a href="https://wa.me/919825430714" target="_blank" class="wa-float" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- Back to Top -->
+<button class="btt" id="btt" aria-label="Back to top">
+  <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<!-- ============================================================
+     LIGHTBOX
+     ============================================================ -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" aria-label="Close">
+    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="1.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+  <img src="" alt="" id="lightboxImg">
+  <div class="lightbox-info">
+    <div class="lightbox-name" id="lightboxName"></div>
+    <div class="lightbox-cat" id="lightboxCat"></div>
+  </div>
+</div>
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script>
+(function(){
+  'use strict';
+
+  /* ---- Product rendering ---- */
+  var productGrid = document.getElementById('productGrid');
+  var productCount = document.getElementById('productCount');
+  var filterBar = document.getElementById('filterBar');
+  var allProducts = [];
+  var currentFilter = 'all';
+
+  async function loadProducts(){
+    productGrid.classList.add('loading');
+    try {
+      var response = await fetch('/api/products');
+      if (!response.ok) throw new Error('Failed to load products');
+      allProducts = await response.json();
+      renderProducts(currentFilter);
+    } catch (err) {
+      console.error(err);
+      productGrid.innerHTML = '<p style="text-align:center;color:var(--cream-dim);padding:2rem;">Failed to load products. Please refresh.</p>';
+      productCount.textContent = 'Error loading products';
+    } finally {
+      productGrid.classList.remove('loading');
+    }
+  }
+
+  function renderProducts(filter){
+    currentFilter = filter;
+    var html = '';
+    var shown = 0;
+
+    allProducts.forEach(function(product){
+      var match = filter === 'all' || product.category === filter;
+      if (!match) return;
+      shown++;
+
+      html += '<div class="product-card reveal" data-category="' + product.category + '" data-img="' + product.image_path + '" data-name="' + escapeHtml(product.name) + '" data-cat="' + escapeHtml(product.display_category) + '">';
+      html += '  <div class="product-card-img">';
+      html += '    <img src="' + product.image_path + '" alt="' + escapeHtml(product.name) + '" loading="lazy">';
+      html += '    <div class="product-card-badge">' + escapeHtml(product.display_category) + '</div>';
+      html += '    <div class="product-card-zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>';
+      html += '  </div>';
+      html += '  <div class="product-card-body">';
+      html += '    <div class="product-card-name">' + escapeHtml(product.name) + '</div>';
+      html += '    <div class="product-card-meta">MS Powder Coated</div>';
+      html += '  </div>';
+      html += '  <div class="product-card-footer">';
+      html += '    <span class="product-card-price">Made to Order</span>';
+      html += '    <a href="https://wa.me/919825430714?text=' + encodeURIComponent('Hi I am interested in ' + product.name + '.') + '" target="_blank" class="product-card-enquire" onclick="event.stopPropagation()">Enquire</a>';
+      html += '  </div>';
+      html += '</div>';
+    });
+
+    productGrid.innerHTML = html;
+    productCount.textContent = 'Showing ' + shown + ' of ' + allProducts.length + ' products';
+
+    // Re-attach lightbox click handlers
+    attachLightboxHandlers();
+  }
+
+  function escapeHtml(text){
+    var div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+  }
+
+  /* ---- Filter bar ---- */
+  filterBar.addEventListener('click', function(e){
+    var btn = e.target.closest('.filter-btn');
+    if (!btn) return;
+    var btns = filterBar.querySelectorAll('.filter-btn');
+    for (var i = 0; i < btns.length; i++) btns[i].classList.remove('active');
+    btn.classList.add('active');
+    renderProducts(btn.getAttribute('data-filter'));
+  });
+
+  /* ---- Preloader ---- */
+  var preloader = document.getElementById('preloader');
+  var preloaderVideo = document.getElementById('preloaderVideo');
+
+  function hidePreloader(){
+    if (preloader.classList.contains('done')) return;
+    if (preloaderVideo) preloaderVideo.pause();
+    preloader.classList.add('done');
+  }
+
+  if (preloaderVideo){
+    preloaderVideo.addEventListener('ended', hidePreloader);
+    preloaderVideo.addEventListener('error', hidePreloader);
+    setTimeout(hidePreloader, 20000);
+  } else {
+    hidePreloader();
+  }
+
+  /* ---- Header scroll ---- */
+  var header = document.getElementById('header');
+  window.addEventListener('scroll', function(){
+    header.classList.toggle('scrolled', window.scrollY > 60);
+  }, {passive:true});
+
+  /* ---- Burger menu ---- */
+  var burger = document.getElementById('burger');
+  var mobileMenu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', function(){
+    burger.classList.toggle('active');
+    mobileMenu.classList.toggle('open');
+    document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+  });
+  document.querySelectorAll('.mobile-link').forEach(function(link){
+    link.addEventListener('click', function(){
+      burger.classList.remove('active');
+      mobileMenu.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+
+  /* ---- Reveal on scroll ---- */
+  var reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window){
+    var revealObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){
+          e.target.classList.add('visible');
+          revealObs.unobserve(e.target);
+        }
+      });
+    }, {threshold:0.1, rootMargin:'0px 0px -40px 0px'});
+    reveals.forEach(function(el){ revealObs.observe(el); });
+  } else {
+    reveals.forEach(function(el){ el.classList.add('visible'); });
+  }
+
+  /* ---- Counter animation ---- */
+  var counters = document.querySelectorAll('[data-count]');
+  function animateCounter(el){
+    var target = parseInt(el.getAttribute('data-count'), 10);
+    var duration = 1500;
+    var start = performance.now();
+    function tick(now){
+      var progress = Math.min((now - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.round(eased * target);
+      if (progress < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  if ('IntersectionObserver' in window){
+    var counterObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){
+          animateCounter(e.target);
+          counterObs.unobserve(e.target);
+        }
+      });
+    }, {threshold:0.5});
+    counters.forEach(function(el){ counterObs.observe(el); });
+  }
+
+  /* ---- Lightbox ---- */
+  var lightbox = document.getElementById('lightbox');
+  var lightboxImg = document.getElementById('lightboxImg');
+  var lightboxName = document.getElementById('lightboxName');
+  var lightboxCat = document.getElementById('lightboxCat');
+
+  function attachLightboxHandlers(){
+    productGrid.removeEventListener('click', handleProductClick);
+    productGrid.addEventListener('click', handleProductClick);
+  }
+
+  function handleProductClick(e){
+    var card = e.target.closest('.product-card');
+    if (!card) return;
+    if (e.target.closest('.product-card-enquire')) return;
+    lightboxImg.src = card.getAttribute('data-img');
+    lightboxImg.alt = card.getAttribute('data-name');
+    lightboxName.textContent = card.getAttribute('data-name');
+    lightboxCat.textContent = card.getAttribute('data-cat');
+    lightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox(){
+    lightbox.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  lightbox.querySelector('.lightbox-close').addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', function(e){
+    if (e.target === lightbox) closeLightbox();
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+  });
+
+  /* ---- Contact form → WhatsApp ---- */
+  document.getElementById('contactForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('cName').value.trim();
+    var phone = document.getElementById('cPhone').value.trim();
+    var product = document.getElementById('cProduct').value.trim();
+    var message = document.getElementById('cMessage').value.trim();
+    var text = 'Hello, I would like to enquire about tile display stands.';
+    if (name) text += '\n\nName: ' + name;
+    if (phone) text += '\nPhone: ' + phone;
+    if (product) text += '\nProduct: ' + product;
+    if (message) text += '\nMessage: ' + message;
+    text += '\n\nSent from the Vinayak Tiles Display website.';
+    var url = 'https://wa.me/919825430714?text=' + encodeURIComponent(text);
+    window.open(url, '_blank');
+  });
+
+  /* ---- Back to top ---- */
+  var btt = document.getElementById('btt');
+  window.addEventListener('scroll', function(){
+    btt.classList.toggle('show', window.scrollY > 600);
+  }, {passive:true});
+  btt.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* ---- Controlled auto-scroll ---- */
+  var autoScrollSpeed = 0.3;
+  var idleDelay = 2500;
+  var userActive = false;
+  var lastInteraction = 0;
+
+  function pauseAutoScroll(){
+    userActive = true;
+    lastInteraction = performance.now();
+  }
+
+  window.addEventListener('touchstart', pauseAutoScroll, {passive:true});
+  window.addEventListener('touchmove',  pauseAutoScroll, {passive:true});
+  window.addEventListener('wheel',      pauseAutoScroll, {passive:true});
+  window.addEventListener('mousedown',  pauseAutoScroll, {passive:true});
+  window.addEventListener('keydown',    pauseAutoScroll, {passive:true});
+
+  function autoScrollTick(now){
+    var menuOpen = mobileMenu.classList.contains('open');
+    var lightboxOpen = lightbox.classList.contains('open');
+
+    if (!menuOpen && !lightboxOpen && !userActive){
+      var scrollY = window.scrollY;
+      var maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      if (scrollY < maxScroll - 1){
+        window.scrollTo(0, scrollY + autoScrollSpeed);
+      } else if (maxScroll > 0){
+        window.scrollTo(0, 0);
+      }
+    }
+
+    if (userActive && (now - lastInteraction) > idleDelay){
+      userActive = false;
+    }
+
+    requestAnimationFrame(autoScrollTick);
+  }
+
+  setTimeout(function(){
+    requestAnimationFrame(autoScrollTick);
+  }, 2000);
+
+  /* ---- Smooth scroll for anchor links ---- */
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var href = a.getAttribute('href');
+      if (href === '#') return;
+      var target = document.querySelector(href);
+      if (target){
+        e.preventDefault();
+        target.scrollIntoView({behavior:'smooth', block:'start'});
+      }
+    });
+  });
+
+  /* ---- Initialize ---- */
+  loadProducts();
+
+  /* ---- Load hero stats from API ---- */
+  fetch('/api/stats')
+    .then(function(r){ return r.json(); })
+    .then(function(data){
+      var variants = document.querySelector('[data-count="27"]');
+      var families = document.querySelector('[data-count="6"]');
+      if (variants && data.variants) variants.setAttribute('data-count', data.variants);
+      if (families && data.families) families.setAttribute('data-count', data.families);
+    })
+    .catch(function(){});
+
+})();
+</script>
+</body>
+</html>

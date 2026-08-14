@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Start-Process \"C:\\\\Users\\\\Rohit Pc\\\\Documents\\\\omniroute-test\\\\index \\(1\\).html\")",
+      "PowerShell(ffprobe *)",
+      "PowerShell($a = Get-Content \"index \\(1\\).html\" -Raw; $b = Get-Content \"public\\\\index.html\" -Raw; Write-Output \"Root index\\(1\\).html length: $\\($a.Length\\)\"; Write-Output \"public/index.html length: $\\($b.Length\\)\"; Write-Output \"Root index.html length: $\\(\\(Get-Content 'index.html' -Raw\\).Length\\)\")",
+      "PowerShell(node server.js)",
+      "PowerShell(Start-Sleep -Seconds 3; Invoke-WebRequest -Uri \"http://localhost:3000/health\" -UseBasicParsing | Select-Object -ExpandProperty Content)",
+      "PowerShell(Invoke-WebRequest -Uri \"http://localhost:3000/api/products\" -UseBasicParsing | Select-Object -ExpandProperty Content)",
+      "PowerShell(Invoke-WebRequest -Uri \"http://localhost:3000/api/products/stats\" -UseBasicParsing | Select-Object -ExpandProperty Content)",
+      "PowerShell(Invoke-WebRequest -Uri \"http://localhost:3000/\" -UseBasicParsing | Select-Object -ExpandProperty Content | Select-Object -First 20)",
+      "PowerShell(Invoke-WebRequest -Uri \"http://localhost:3000/admin\" -UseBasicParsing | Select-Object -ExpandProperty Content | Select-Object -First 20)",
+      "PowerShell(Get-ChildItem -Force -Recurse -Depth 1 | Where-Object { $_.Name -match 'render|vercel|netlify|dockerfile|\\\\.env|procfile|deploy|ci|github|\\\\.git$' -or $_.Name -eq '.git' -or $_.Name -eq 'NEW SERVER' } | Select-Object FullName; Write-Output \"---git---\"; git rev-parse --is-inside-work-tree 2>&1 | Select-Object -First 1)",
+      "PowerShell(New-Item *)",
+      "PowerShell(Get-ChildItem \"C:\\\\Users\\\\Rohit Pc\\\\Documents\\\\omniroute-test\" -Force | Where-Object { $_.Name -notmatch 'deploy-package|vinayak-tiles-deploy.zip|omniroute-test.zip|NEW SERVER|node_modules' } | Select-Object Name, LastWriteTime | Format-Table -AutoSize)",
+      "PowerShell(cd \"C:\\\\Users\\\\Rohit Pc\\\\Documents\\\\omniroute-test\"; $proc = Start-Process -FilePath \"node\" -ArgumentList \"server.js\" -PassThru -WindowStyle Hidden; Start-Sleep -Seconds 3; try { Invoke-WebRequest -Uri \"http://localhost:3000/health\" -UseBasicParsing | Select-Object -ExpandProperty Content } finally { Stop-Process -Id $proc.Id -Force })"
+    ]
+  }
+}
